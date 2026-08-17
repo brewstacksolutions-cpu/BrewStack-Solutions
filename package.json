@@ -1,0 +1,9 @@
+
+{
+  "name": "brewstack-solutions",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.js"
+  }
+}
