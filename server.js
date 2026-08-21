@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const nodemailer = require('nodemailer');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 
@@ -14,21 +15,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ===============================
-// HEALTH CHECK / ROOT ROUTE
+// SERVE FRONTEND
 // ===============================
-app.get('/', (req, res) => {
-    res.status(200).send('BrewStack Solutions API is running 🚀');
-});
-
-app.get('/health', (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: 'Server is healthy'
-    });
-});
+app.use(express.static(__dirname));
 
 // ===============================
-// GMAIL TRANSPORTER
+// GMAIL CONFIGURATION
 // ===============================
 const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -39,7 +31,7 @@ const transporter = nodemailer.createTransport({
 });
 
 // ===============================
-// CONTACT FORM
+// CONTACT FORM API
 // ===============================
 app.post('/api/contact', async (req, res) => {
     console.log('Received Body:', req.body);
@@ -60,7 +52,6 @@ app.post('/api/contact', async (req, res) => {
         subject: `New Lead: ${name}`,
         html: `
             <h3>New Contact Form Submission</h3>
-
             <p><strong>Name:</strong> ${name}</p>
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
@@ -87,10 +78,17 @@ app.post('/api/contact', async (req, res) => {
 });
 
 // ===============================
+// FALLBACK TO WEBSITE
+// ===============================
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// ===============================
 // START SERVER
 // ===============================
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 BrewStack server running on port ${PORT}`);
+    console.log(`🚀 BrewStack running on port ${PORT}`);
 });
