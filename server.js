@@ -1,15 +1,35 @@
 require('dotenv').config();
+
 const express = require('express');
 const nodemailer = require('nodemailer');
 const cors = require('cors');
 
 const app = express();
 
-// MIDDLEWARE - MUST BE AT THE TOP BEFORE ROUTES
+// ===============================
+// MIDDLEWARE
+// ===============================
 app.use(cors());
-app.use(express.json()); // Parses incoming JSON requests
-app.use(express.urlencoded({ extended: true })); // Parses URL-encoded data
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
+// ===============================
+// HEALTH CHECK / ROOT ROUTE
+// ===============================
+app.get('/', (req, res) => {
+    res.status(200).send('BrewStack Solutions API is running 🚀');
+});
+
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'Server is healthy'
+    });
+});
+
+// ===============================
+// GMAIL TRANSPORTER
+// ===============================
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
@@ -18,17 +38,18 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+// ===============================
+// CONTACT FORM
+// ===============================
 app.post('/api/contact', async (req, res) => {
-    // Debug log to see exactly what Express receives in the terminal
     console.log('Received Body:', req.body);
 
     const { name, email, phone, message } = req.body;
 
-    // Check if values exist
     if (!name || !email || !message) {
-        return res.status(400).json({ 
-            success: false, 
-            error: 'Name, email, and message are required.' 
+        return res.status(400).json({
+            success: false,
+            error: 'Name, email, and message are required.'
         });
     }
 
@@ -39,6 +60,7 @@ app.post('/api/contact', async (req, res) => {
         subject: `New Lead: ${name}`,
         html: `
             <h3>New Contact Form Submission</h3>
+
             <p><strong>Name:</strong> ${name}</p>
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
@@ -48,12 +70,27 @@ app.post('/api/contact', async (req, res) => {
 
     try {
         await transporter.sendMail(mailOptions);
-        return res.status(200).json({ success: true, message: 'Message sent!' });
+
+        return res.status(200).json({
+            success: true,
+            message: 'Message sent!'
+        });
+
     } catch (error) {
         console.error('Nodemailer Error:', error);
-        return res.status(500).json({ success: false, error: 'Email delivery failed.' });
+
+        return res.status(500).json({
+            success: false,
+            error: 'Email delivery failed.'
+        });
     }
 });
 
+// ===============================
+// START SERVER
+// ===============================
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 BrewStack server running on port ${PORT}`);
+});
