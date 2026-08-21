@@ -15,12 +15,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ===============================
-// SERVE FRONTEND
+// SERVE HTML / CSS / JS / IMAGES
 // ===============================
 app.use(express.static(__dirname));
 
 // ===============================
-// GMAIL CONFIGURATION
+// GMAIL
 // ===============================
 const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -62,7 +62,7 @@ app.post('/api/contact', async (req, res) => {
     try {
         await transporter.sendMail(mailOptions);
 
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
             message: 'Message sent!'
         });
@@ -70,7 +70,7 @@ app.post('/api/contact', async (req, res) => {
     } catch (error) {
         console.error('Nodemailer Error:', error);
 
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
             error: 'Email delivery failed.'
         });
@@ -78,9 +78,9 @@ app.post('/api/contact', async (req, res) => {
 });
 
 // ===============================
-// FALLBACK TO WEBSITE
+// WEBSITE ROUTE
 // ===============================
-app.get('*', (req, res) => {
+app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
