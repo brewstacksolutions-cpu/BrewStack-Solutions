@@ -178,6 +178,10 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get('/careers', (req, res) => {
+    res.sendFile(path.join(__dirname, 'careers.html'));
+});
+
 // ===============================
 // START SERVER
 // ===============================

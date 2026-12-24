@@ -597,6 +597,117 @@ body {
     border-color: var(--accent-fuchsia);
 }
 
+/* ==========================================================================
+   CAREERS PAGE & OPEN POSITIONS
+   ========================================================================== */
+.nav-links a.nav-active {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.careers-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.careers-banner-action {
+    flex-shrink: 0;
+}
+
+.careers-hero {
+    padding: 9rem 0 5rem;
+    min-height: calc(100vh - 140px);
+}
+
+.careers-title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.careers-subtitle {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+}
+
+.positions-block {
+    margin-top: 3rem;
+}
+
+.positions-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.positions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.position-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.position-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(217, 70, 239, 0.45);
+}
+
+.position-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(217, 70, 239, 0.14);
+    border: 1px solid rgba(217, 70, 239, 0.35);
+    color: #f0abfc;
+}
+
+.position-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.careers-apply-wrap {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 900px) {
+    .positions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .positions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .careers-banner {
+        padding: 1.5rem;
+    }
+}
+
 .contact-divider { 
     grid-column: 1 / -1; 
     text-align: center; 

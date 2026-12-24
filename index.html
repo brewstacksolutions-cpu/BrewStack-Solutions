@@ -49,7 +49,7 @@
       rel="stylesheet"
     />
     <script src="https://unpkg.com/lucide@latest"></script>
-   <link rel="stylesheet" href="/styles.css?v=3" />
+   <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
   <body>
     <div class="glow-sphere glow-1"></div>
@@ -78,7 +78,7 @@
             <li><a href="#work">Work</a></li>
             <li><a href="#tech">Tech Stack</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#careers">Careers</a></li>
+            <li><a href="/careers">Careers</a></li>
           </ul>
 
           <div class="nav-actions">
@@ -441,103 +441,23 @@
         </div>
       </section>
 
-      <!-- Careers Section -->
+      <!-- Careers CTA Section -->
       <section id="careers" class="contact">
         <div class="container">
-          <div class="glass-card contact-box">
+          <div class="glass-card careers-banner">
             <div class="contact-text">
               <span class="sub-heading">// CAREERS</span>
               <h2>Build with <span class="text-gradient">BrewStack.</span></h2>
               <p>
-                Interested in joining our team? Share your contact details and
-                attach your resume—we'll review your application and reach out.
+                We are hiring interns across engineering, mobile, AI/ML, and
+                social media. View our open positions and apply today.
               </p>
             </div>
-
-            <form
-              id="careersForm"
-              class="contact-form"
-              action="https://formsubmit.co/brewstacksolutions@gmail.com"
-              method="POST"
-              enctype="multipart/form-data"
-            >
-              <input
-                type="hidden"
-                name="_subject"
-                value="New Career Application - BrewStack Solutions"
-              />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input
-                type="hidden"
-                name="_next"
-                value="https://brewstacksolutions.in/?applied=true#careers"
-              />
-              <input type="text" name="_honey" style="display: none" />
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="careerName"
-                    >Name <span class="required-star">*</span></label
-                  >
-                  <input
-                    type="text"
-                    id="careerName"
-                    name="name"
-                    placeholder="Your full name"
-                    required
-                    autocomplete="name"
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="careerEmail"
-                    >Email <span class="required-star">*</span></label
-                  >
-                  <input
-                    type="email"
-                    id="careerEmail"
-                    name="email"
-                    placeholder="you@email.com"
-                    required
-                    autocomplete="email"
-                  />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="careerPhone"
-                  >Phone Number <span class="required-star">*</span></label
-                >
-                <input
-                  type="tel"
-                  id="careerPhone"
-                  name="phone"
-                  placeholder="+91 98765 43210"
-                  required
-                  autocomplete="tel"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="careerResume"
-                  >Resume <span class="required-star">*</span>
-                  <span class="optional-tag">(PDF, DOC, DOCX · Max 5 MB)</span></label
-                >
-                <input
-                  type="file"
-                  id="careerResume"
-                  name="attachment"
-                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                  required
-                />
-              </div>
-
-              <button type="submit" class="btn btn-primary form-submit">
-                Submit Application &rarr;
-              </button>
-
-              <div id="careersStatus" class="form-status-msg"></div>
-            </form>
+            <div class="careers-banner-action">
+              <a href="/careers" class="btn btn-primary btn-lg">
+                View Open Positions <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -660,7 +580,7 @@
       </div>
     </footer>
 
-    <script src="/script.js?v=3"></script>
+    <script src="/script.js?v=4"></script>
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
   </body>
 </html>
