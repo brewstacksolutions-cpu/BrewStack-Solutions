@@ -573,6 +573,30 @@ body {
     width: 100%;
 }
 
+.contact-form input[type="file"] {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.contact-form input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: rgba(217, 70, 239, 0.18);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.contact-form input[type="file"]::file-selector-button:hover {
+    background: rgba(217, 70, 239, 0.32);
+    border-color: var(--accent-fuchsia);
+}
+
 .contact-divider { 
     grid-column: 1 / -1; 
     text-align: center; 

@@ -150,4 +150,102 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* ----------------------------------------------------------------------
+       4. CAREERS APPLICATION FORM SUBMISSION
+       ---------------------------------------------------------------------- */
+    const careersForm = document.getElementById('careersForm');
+    const careersStatus = document.getElementById('careersStatus');
+
+    if (careersForm) {
+        careersForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (careersStatus) {
+                careersStatus.style.display = 'none';
+                careersStatus.textContent = '';
+                careersStatus.style.color = '';
+            }
+
+            const name = document.getElementById('careerName')?.value.trim();
+            const email = document.getElementById('careerEmail')?.value.trim();
+            const rawPhone = document.getElementById('careerPhone')?.value.trim() || '';
+            const resumeInput = document.getElementById('careerResume');
+            const resumeFile = resumeInput?.files?.[0];
+
+            const cleanedPhone = rawPhone.replace(/(?!^\+)[^\d]/g, '');
+
+            if (!name || !email || !cleanedPhone || !resumeFile) {
+                if (careersStatus) {
+                    careersStatus.style.display = 'block';
+                    careersStatus.style.color = '#f87171';
+                    careersStatus.textContent = '✕ Please fill in your name, email, phone number, and attach your resume.';
+                }
+                return;
+            }
+
+            if (resumeFile.size > 5 * 1024 * 1024) {
+                if (careersStatus) {
+                    careersStatus.style.display = 'block';
+                    careersStatus.style.color = '#f87171';
+                    careersStatus.textContent = '✕ Resume file must be 5 MB or smaller.';
+                }
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('phone', cleanedPhone);
+            formData.append('resume', resumeFile);
+
+            const submitBtn = careersForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Submit Application';
+
+            const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                ? 'http://localhost:5000/api/careers'
+                : '/api/careers';
+
+            try {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+                }
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    if (careersStatus) {
+                        careersStatus.style.display = 'block';
+                        careersStatus.style.color = '#4ade80';
+                        careersStatus.textContent = '✓ Application submitted successfully! We will review your resume and get back to you.';
+                    }
+                    careersForm.reset();
+                } else {
+                    throw new Error(result.error || 'Server error occurred while submitting application.');
+                }
+            } catch (error) {
+                console.error('Careers submission error:', error);
+                if (careersStatus) {
+                    careersStatus.style.display = 'block';
+                    careersStatus.style.color = '#f87171';
+                    if (error.message.includes('Failed to fetch')) {
+                        careersStatus.textContent = '✕ Server connection failed. Ensure your Node.js backend is running.';
+                    } else {
+                        careersStatus.textContent = `✕ ${error.message}`;
+                    }
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            }
+        });
+    }
 });
