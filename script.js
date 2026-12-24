@@ -88,21 +88,20 @@ document.addEventListener('DOMContentLoaded', () => {
             // Sanitize international phone numbers (retains leading '+' while stripping hyphens/spaces)
             const cleanedPhone = rawPhone.replace(/(?!^\+)[^\d]/g, '');
 
-            // Construct payload for Express/Nodemailer backend
+            // Construct payload for FormSubmit HTTPS AJAX delivery
             const payload = {
                 name: name,
                 email: email,
-                phone: cleanedPhone,
-                message: message
+                phone: cleanedPhone || 'N/A',
+                message: message,
+                _subject: `New Contact Lead: ${name}`,
+                _template: 'table'
             };
 
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message';
 
-            // Automatically route request to backend endpoint
-            const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-                ? 'http://localhost:5000/api/contact'
-                : '/api/contact';
+            const API_URL = 'https://formsubmit.co/ajax/brewstacksolutions@gmail.com';
 
             try {
                 if (submitBtn) {
@@ -113,14 +112,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch(API_URL, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
                     },
                     body: JSON.stringify(payload)
                 });
 
                 const result = await response.json();
 
-                if (response.ok && result.success) {
+                if (response.ok && (result.success === true || result.success === 'true')) {
                     if (formStatus) {
                         formStatus.style.display = 'block';
                         formStatus.style.color = '#4ade80'; // Success green
